@@ -10,12 +10,9 @@ class GameController {
     }
 
     start() {
+        if (this.gameState !== "start") return;
         this.gameState = "running";
-        setInterval(() => {
-            requestAnimationFrame((timestamp) => {
-                this.gameLoop(timestamp);
-            });
-        }, 1000 / 60)
+        this.requestNextFrame();
     }
 
     stop() {
@@ -43,10 +40,15 @@ class GameController {
         let deltaTime = (timestamp - this.oldTimestamp) / 1000;
         this.oldTimestamp = timestamp;
         this.world.update(deltaTime);
+        this.world.draw();
+        this.requestNextFrame();
+    }
 
-
+    requestNextFrame() {
         this.frameId = requestAnimationFrame((timestamp) => {
-            this.gameLoop(timestamp);
+            if (this.gameState === "running") {
+                this.gameLoop(timestamp);
+            }
         });
     }
 }
