@@ -3,27 +3,28 @@ class GameController {
     world;
     oldTimestamp = null;
     frameId = null;
-    gameState = "start";
+    gameState = "menu";
 
     constructor(world) {
         this.world = world;
     }
 
     start() {
-        if (this.gameState !== "start") return;
+        if (this.gameState !== "menu") return;
         this.gameState = "running";
         this.requestNextFrame();
     }
 
     stop() {
+        if (this.gameState === "menu") return;
+        
+        this.gameState = "menu";
         this.stopGameLoop();
-
-        this.world.menu();
+        this.world = null;
     }
 
     pause() {
         if (this.gameState !== "running") return;
-
         this.gameState = "paused";
         this.stopGameLoop();
     }
@@ -35,10 +36,10 @@ class GameController {
     }
 
     resume() {
-        if (this.gameState === "paused") {
-            this.gameState = "running";
-            this.requestNextFrame();
-        }
+        if (this.gameState !== "paused") return;
+
+        this.gameState = "running";
+        this.requestNextFrame();
     }
 
     // restart() {
