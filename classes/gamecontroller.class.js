@@ -16,18 +16,30 @@ class GameController {
     }
 
     stop() {
-        cancelAnimationFrame(this.frameId);
-        this.oldTimestamp = null;
+        this.stopGameLoop();
+
         this.world.menu();
     }
 
-    // pause() {
+    pause() {
+        if (this.gameState !== "running") return;
 
-    // }
+        this.gameState = "paused";
+        this.stopGameLoop();
+    }
 
-    // resume() {
+    stopGameLoop() {
+        cancelAnimationFrame(this.frameId);
+        this.oldTimestamp = null;
+        this.frameId = null;
+    }
 
-    // }
+    resume() {
+        if (this.gameState === "paused") {
+            this.gameState = "running";
+            this.requestNextFrame();
+        }
+    }
 
     // restart() {
 
@@ -45,10 +57,9 @@ class GameController {
     }
 
     requestNextFrame() {
+        if (this.gameState !== "running") return;
         this.frameId = requestAnimationFrame((timestamp) => {
-            if (this.gameState === "running") {
-                this.gameLoop(timestamp);
-            }
+            this.gameLoop(timestamp);
         });
     }
 }
