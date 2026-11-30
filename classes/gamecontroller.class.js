@@ -1,23 +1,27 @@
 class GameController {
 
-    world;
+    canvas;
+    world = null;
     oldTimestamp = null;
     frameId = null;
     gameState = "menu";
+    keyboard = new Keyboard();
 
-    constructor(world) {
-        this.world = world;
+    constructor(canvas) {
+        this.canvas = canvas;
     }
 
     start() {
         if (this.gameState !== "menu") return;
+
+        this.world = new World(this.canvas, this.keyboard);
         this.gameState = "running";
         this.requestNextFrame();
     }
 
     stop() {
         if (this.gameState === "menu") return;
-        
+
         this.gameState = "menu";
         this.stopGameLoop();
         this.world = null;
@@ -42,9 +46,11 @@ class GameController {
         this.requestNextFrame();
     }
 
-    // restart() {
-
-    // }
+    restart() {
+        if (this.gameState === "running") return;
+        this.stop();
+        this.start();
+    }
 
     gameLoop(timestamp) {
         if (this.oldTimestamp === null) {
