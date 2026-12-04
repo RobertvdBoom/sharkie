@@ -36,7 +36,7 @@ class World {
     }
 
     checkThrowableObject() {
-        if(this.keyboard.D) {
+        if (this.keyboard.D) {
             let bottle = new ThrowableObject(this.character.x, this.character.y);
             this.throwableObjects.push(bottle);
         }
@@ -51,20 +51,28 @@ class World {
         });
     }
 
-    draw() {
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-
-        this.ctx.translate(this.camera_x, 0);
-
+    addAllObjects() {
         this.addObjectsToMap(this.level.backgroundObjects);
         this.addObjectsToMap(this.level.lights);
         this.addObjectsToMap(this.level.enemies);
         this.addObjectsToMap(this.throwableObjects);
         this.addObjectsToMap(this.level.collectibles);
+    }
+
+    addFixedObjects() {
+        this.addObjectsToMap(this.statusBars);
+    }
+
+    draw() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+        this.ctx.translate(this.camera_x, 0);
+
+        this.addAllObjects();
 
         this.ctx.translate(-this.camera_x, 0);
         // SPACE FOR FIXED OBJECTS-----------------
-        this.addObjectsToMap(this.statusBars);
+        this.addFixedObjects();
 
         this.ctx.translate(this.camera_x, 0);
 
