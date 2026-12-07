@@ -9,6 +9,15 @@ class GameController {
 
     constructor(canvas) {
         this.canvas = canvas;
+        this.addTabStatusListener();
+    }
+
+    addTabStatusListener() {
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                this.pause();
+            }
+        });
     }
 
     start() {
@@ -35,6 +44,7 @@ class GameController {
 
     stopGameLoop() {
         cancelAnimationFrame(this.frameId);
+        this.keyboard.resetKeyboard();
         this.oldTimestamp = null;
         this.frameId = null;
     }

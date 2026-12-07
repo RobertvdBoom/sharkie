@@ -6,4 +6,10 @@ class Keyboard {
     SPACE = false;
     ATTACK = false;
     D = false;
+
+    resetKeyboard() {
+        Object.keys(this).forEach(key => {
+            this[key] = false;
+        });
+    }
 }
