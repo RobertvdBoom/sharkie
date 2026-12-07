@@ -19,20 +19,16 @@ class World {
         this.ctx = canvas.getContext("2d");
         this.canvas = canvas;
         this.keyboard = keyboard;
-        this.draw();
         this.setWorld();
-        this.run();
     }
 
     setWorld() {
         this.character.world = this;
     }
 
-    run() {
-        setInterval(() => {
-            this.checkCollisions();
-            this.checkThrowableObject();
-        }, 100);
+    update(deltaTime) {
+        this.checkCollisions();
+        this.checkThrowableObject();
     }
 
     checkThrowableObject() {
@@ -51,7 +47,7 @@ class World {
         });
     }
 
-    addAllObjects() {
+    drawWorldObjects() {
         this.addObjectsToMap(this.level.backgroundObjects);
         this.addObjectsToMap(this.level.lights);
         this.addObjectsToMap(this.level.enemies);
@@ -59,7 +55,7 @@ class World {
         this.addObjectsToMap(this.level.collectibles);
     }
 
-    addFixedObjects() {
+    drawFixedObjects() {
         this.addObjectsToMap(this.statusBars);
     }
 
@@ -68,11 +64,11 @@ class World {
 
         this.ctx.translate(this.camera_x, 0);
 
-        this.addAllObjects();
+        this.drawWorldObjects();
 
         this.ctx.translate(-this.camera_x, 0);
         // SPACE FOR FIXED OBJECTS-----------------
-        this.addFixedObjects();
+        this.drawFixedObjects();
 
         this.ctx.translate(this.camera_x, 0);
 
@@ -80,12 +76,6 @@ class World {
         this.addToMap(this.character);
 
         this.ctx.translate(-this.camera_x, 0);
-
-
-        let self = this;
-        requestAnimationFrame(function () {
-            self.draw();
-        });
     }
 
     addObjectsToMap(obj) {
