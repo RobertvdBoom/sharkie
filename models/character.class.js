@@ -2,7 +2,7 @@ class Character extends MovableObject {
 
     height = 276;
     width = 225;
-    speed = 6;
+    speed = 150;
     y = 100;
 
     offset = {
@@ -141,28 +141,69 @@ class Character extends MovableObject {
         }, 1000 / 8);
 
     }
- 
-    swimUp() {
-        if (this.y >= -100) {
-            this.y -= 10;
+
+
+    update(deltaTime) {
+        this.handleMovement(deltaTime);
+        this.updateAnimation();
+        this.world.camera_x = -this.x + 60;
+    }
+
+    updateAnimation() {
+        if (this.isDead()) {
+            this.playAnimation(this.IMAGES_DEAD);
+        } else if (this.isNotMoving()) {
+            this.playAnimation(this.IMAGES_IDLE);
         }
     }
 
-    swimDown() {
-        if (this.y <= 280) {
-            this.y += 10;
+    handleMovement(deltaTime) {
+        if (this.isDead()) return;
+
+        if (this.world.keyboard.RIGHT && this.x < this.world.level.level_end_x) {
+            this.otherDirection = false;
+            this.moveRight(deltaTime);
+        }
+        if (this.world.keyboard.LEFT && this.x > 0) {
+            this.otherDirection = true;
+            this.moveLeft(deltaTime);
+        }
+
+        if (this.world.keyboard.UP && this.y > 0) {
+            this.moveUp(deltaTime);
+        }
+
+        if (this.world.keyboard.DOWN && this.y < 720) {
+            this.moveDown(deltaTime);
         }
     }
 
-    swimRight() {
-        if (this.x <= 550) {
-            this.x += 10;
-        }
+    isNotMoving() {
+        return !this.world.keyboard.RIGHT && !this.world.keyboard.LEFT && !this.world.keyboard.UP && !this.world.keyboard.DOWN
     }
 
-    swimLeft() {
-        if (this.x >= -30) {
-            this.x -= 10;
-        }
-    }
+
+    // swimUp() {
+    //     if (this.y >= -100) {
+    //         this.y -= 10;
+    //     }
+    // }
+
+    // swimDown() {
+    //     if (this.y <= 280) {
+    //         this.y += 10;
+    //     }
+    // }
+
+    // swimRight() {
+    //     if (this.x <= 550) {
+    //         this.x += 10;
+    //     }
+    // }
+
+    // swimLeft() {
+    //     if (this.x >= -30) {
+    //         this.x -= 10;
+    //     }
+    // }
 }
