@@ -16,6 +16,10 @@ class MovableObject extends DrawableObject {
     };
 
 
+    animationTimer;
+    animationInterval;
+
+
     receiveDMG() {
         this.energy -= 5;
         if (this.energy < 0) {
@@ -58,21 +62,38 @@ class MovableObject extends DrawableObject {
     }
 
 
-    moveRight() {
-        this.x += this.speed;
+
+
+
+    moveRight(deltaTime) {
+        this.x += deltaTime * this.speed;
     }
 
 
-    moveLeft() {
-        this.x -= this.speed;
+    moveLeft(deltaTime) {
+        this.x -= deltaTime * this.speed;
+    }
+
+    moveUp(deltaTime) {
+        this.y -= deltaTime * this.speed;
+    }
+
+    moveDown(deltaTime) {
+        this.y += deltaTime * this.speed;
     }
 
 
-    playAnimation(imageList) {
-        let i = this.currentImage % imageList.length;
-        let path = imageList[i];
+
+
+    playAnimation(imageList, deltaTime) {
+        this.animationTimer += deltaTime;
+        const framesPassed = Math.floor(this.animationTimer / this.animationInterval);
+        if (framesPassed === 0) return;
+        
+        this.currentImage = (this.currentImage + framesPassed) % imageList.length;
+        const path = imageList[this.currentImage];
         this.img = this.imageCache[path];
-        this.currentImage++;
+        this.animationTimer %= this.animationInterval;
     }
 
 
