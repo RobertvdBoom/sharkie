@@ -16,8 +16,10 @@ class MovableObject extends DrawableObject {
     };
 
 
-    animationTimer;
-    animationInterval;
+    animationTimer = 0;
+    animationInterval = 0.125;
+
+    currentAnimation = null;
 
 
     receiveDMG() {
@@ -86,6 +88,14 @@ class MovableObject extends DrawableObject {
 
 
     playAnimation(imageList, deltaTime) {
+
+        if (this.currentAnimation !== imageList) {
+            this.currentAnimation = imageList;
+            this.resetAnimation();
+            this.img = this.imageCache[imageList[0]];
+            return;
+        }
+
         this.animationTimer += deltaTime;
         const framesPassed = Math.floor(this.animationTimer / this.animationInterval);
         if (framesPassed === 0) return;
@@ -94,6 +104,11 @@ class MovableObject extends DrawableObject {
         const path = imageList[this.currentImage];
         this.img = this.imageCache[path];
         this.animationTimer %= this.animationInterval;
+    }
+
+    resetAnimation() {
+        this.animationTimer = 0;
+        this.currentImage = 0;
     }
 
 
