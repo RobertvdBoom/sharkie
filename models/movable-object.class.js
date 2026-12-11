@@ -88,11 +88,8 @@ class MovableObject extends DrawableObject {
 
 
     playAnimation(imageList, deltaTime, loop = true) {
-
         if (this.currentAnimation !== imageList) {
-            this.currentAnimation = imageList;
-            this.resetAnimation();
-            this.img = this.imageCache[imageList[0]];
+            this.switchAnimation(imageList);
             return;
         }
 
@@ -101,20 +98,33 @@ class MovableObject extends DrawableObject {
         const framesPassed = Math.floor(this.animationTimer / this.animationInterval);
         if (framesPassed === 0) return;
 
+        this.advanceAnimation(framesPassed, loop);
+    }
 
-        if (loop) {
-            this.currentImage = (this.currentImage + framesPassed) % imageList.length;
-        } else {
-            this.currentImage = Math.min((this.currentImage + framesPassed), imageList.length - 1) ;
-        }
+    switchAnimation(imageList) {
+        this.currentAnimation = imageList;
+        this.resetAnimation();
+        this.img = this.imageCache[imageList[0]];
+    }
 
-        const path = imageList[this.currentImage];
+    advanceAnimation(framesPassed, loop) {
+        this.updateCurrentImage(framesPassed, loop);
+
+        const path = this.currentAnimation[this.currentImage];
         this.img = this.imageCache[path];
         this.animationTimer %= this.animationInterval;
     }
 
 
-    
+    updateCurrentImage(framesPassed, loop) {
+        if (loop) {
+            this.currentImage = (this.currentImage + framesPassed) % this.currentAnimation.length;
+        } else {
+            this.currentImage = Math.min((this.currentImage + framesPassed), this.currentAnimation.length - 1);
+        }
+    }
+
+
     resetAnimation() {
         this.animationTimer = 0;
         this.currentImage = 0;
