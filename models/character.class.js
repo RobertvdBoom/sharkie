@@ -149,11 +149,15 @@ class Character extends MovableObject {
         this.world.camera_x = -this.x + 60;
     }
 
-    updateAnimation() {
+    updateAnimation(deltaTime) {
         if (this.isDead()) {
-            this.playAnimation(this.IMAGES_DEAD);
+            this.playAnimation(this.IMAGES_DEAD, deltaTime, false);
+        } else if (this.isHurt()) {
+            this.playAnimation(this.IMAGES_POISONED, deltaTime, true);
         } else if (this.isNotMoving()) {
-            this.playAnimation(this.IMAGES_IDLE);
+            this.playAnimation(this.IMAGES_IDLE, deltaTime, true);
+        } else {
+            this.playAnimation(this.IMAGES_MOVING, deltaTime, true);
         }
     }
 
