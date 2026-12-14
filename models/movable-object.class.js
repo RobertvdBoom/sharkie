@@ -84,9 +84,6 @@ class MovableObject extends DrawableObject {
         this.y += deltaTime * this.speed;
     }
 
-
-
-
     playAnimation(imageList, deltaTime, loop = true) {
         if (this.currentAnimation !== imageList) {
             this.switchAnimation(imageList);
@@ -122,6 +119,10 @@ class MovableObject extends DrawableObject {
         } else {
             this.currentImage = Math.min((this.currentImage + framesPassed), this.currentAnimation.length - 1);
         }
+    }
+
+    isAnimationFinished() {
+        return Boolean(this.currentAnimation) && this.currentImage === this.currentAnimation.length -1;
     }
 
 
