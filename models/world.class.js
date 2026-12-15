@@ -1,10 +1,12 @@
 class World {
     character = new Character();
-    level = level1;
+    level;
     canvas;
     ctx;
     keyboard;
     camera_x = 0;
+    enemies;
+    collectibles;
 
     statusBars = [
         new StatusBar("health"),
@@ -15,11 +17,22 @@ class World {
     throwableObjects = [];
 
 
-    constructor(canvas, keyboard) {
+    constructor(canvas, keyboard, selectedLevel) {
         this.ctx = canvas.getContext("2d");
         this.canvas = canvas;
         this.keyboard = keyboard;
+        this.level = createLevel(selectedLevel);
+        this.initializeLevelObjects();
         this.setWorld();
+    }
+
+    initializeLevelObjects() {
+        this.enemies = [...this.level.enemies];
+        this.collectibles = [...this.level.collectibles];
+    }
+
+    getUpdatableObjects() {
+        return [this.character, ...this.enemies, ...this.throwableObjects];
     }
 
     setWorld() {
@@ -39,7 +52,7 @@ class World {
     }
 
     checkCollisions() {
-        this.level.enemies.forEach((enemy) => {
+        this.enemies.forEach((enemy) => {
             if (this.character.isColliding(enemy)) {
                 this.character.receiveDMG();
                 this.statusBars[0].setPercentage(this.character.energy);
@@ -50,9 +63,9 @@ class World {
     drawWorldObjects() {
         this.addObjectsToMap(this.level.backgroundObjects);
         this.addObjectsToMap(this.level.lights);
-        this.addObjectsToMap(this.level.enemies);
+        this.addObjectsToMap(this.enemies);
         this.addObjectsToMap(this.throwableObjects);
-        this.addObjectsToMap(this.level.collectibles);
+        this.addObjectsToMap(this.collectibles);
     }
 
     drawFixedObjects() {
