@@ -2,6 +2,7 @@ class Level {
     enemies;
     lights;
     backgroundObjects;
+    collectibles;
     level_end_x = 2200;
 
     constructor(enemies, lights, backgroundObjects, collectibles) {

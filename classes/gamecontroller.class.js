@@ -6,6 +6,7 @@ class GameController {
     frameId = null;
     gameState = "menu";
     keyboard = new Keyboard();
+    currentLevel = 1;
 
     constructor(canvas) {
         this.canvas = canvas;
@@ -20,13 +21,27 @@ class GameController {
         });
     }
 
+
+
+
+
+
     start() {
         if (this.gameState !== "menu") return;
 
-        this.world = new World(this.canvas, this.keyboard);
+        this.world = new World(this.canvas, this.keyboard, this.currentLevel);
         this.gameState = "running";
         this.requestNextFrame();
     }
+
+
+
+
+
+
+
+
+
 
     stop() {
         if (this.gameState === "menu") return;
