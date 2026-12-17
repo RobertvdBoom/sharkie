@@ -44,6 +44,20 @@ class World {
         this.checkThrowableObject();
     }
 
+    updateMovements(deltaTime) {
+        const updatableObjects = this.getUpdatableObjects();
+        updatableObjects.forEach(object => {
+            object.updateMovement(deltaTime);
+        });
+    }
+
+    updateAnimations(deltaTime) {
+        const updatableObjects = this.getUpdatableObjects();
+        updatableObjects.forEach(object => {
+            object.updateAnimation(deltaTime);
+        });
+    }
+
     checkThrowableObject() {
         if (this.keyboard.D) {
             let bottle = new ThrowableObject(this.character.x, this.character.y);
