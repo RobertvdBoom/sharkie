@@ -76,7 +76,10 @@ class JellyFish extends MovableObject {
         this.loadImages(this.IMAGES_IDLE);
         this.animate();
         this.invertMovement = false;
-        // this.applyGravity();
+    }
+
+    updateMovement(deltaTime) {
+        this.moveLeft(deltaTime);
     }
 
     animate() {
@@ -98,10 +101,10 @@ class JellyFish extends MovableObject {
         if (Math.floor(Math.random() * 300) + 1 === 25) {
             this.invertMovement = !this.invertMovement;
         }
-        if (this.y === 50) {
+        if (this.y <= 50) {
             this.invertMovement = true;
         }
-        if (this.y === 320) {
+        if (this.y >= 320) {
             this.invertMovement = false;
         }
 

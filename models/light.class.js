@@ -1,26 +1,19 @@
 class Light extends MovableObject {
     width = 500;
     y = 0;
+    speed = 9;
+    levelLength;
 
-    speed = 0.15;
-
-    constructor(imagePath, x) {
+    constructor(imagePath, x, levelLength) {
         super().loadImage(imagePath);
         this.x = x;
-
-        this.animate();
+        this.levelLength = levelLength;
     }
 
-    animate() {
-        this.moveLeft();
-    }
-
-    moveLeft() {
-        setInterval(() => {
-            this.x -= this.speed;
-            if (this.x === -500) {
-                this.x = 720;
-            }
-        }, 1000 / 60)
+    updateMovement(deltaTime) {
+        if (this.x <= -500){
+            this.x = this.levelLength; 
+        };
+        this.moveLeft(deltaTime);
     }
 }
