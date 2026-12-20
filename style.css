@@ -1,19 +1,75 @@
-body {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: #115eab;
-    color: rgb(255, 255, 255);
-    font-size: 2em;
-    font-family: "Luckiest Guy", Arial, sans-serif;
-}
-
-canvas {
-    background-color: black;
-    border-radius: 8px;
-}
-
 @font-face {
     font-family: "Luckiest Guy";
     src: url("assets/imgs/5.Font/LuckiestGuy-Regular.ttf");
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgba(112, 255, 239, 0.3),
+            transparent 55%
+        ),
+        linear-gradient(
+            180deg,
+            #159da8 0%,
+            #086788 30%,
+            #063650 65%,
+            #021522 100%
+        );
+    background-attachment: fixed;
+    color: #ffffff;
+    font-family: "Luckiest Guy", Arial, sans-serif;
+}
+
+header {
+    padding: 32px 16px 24px;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(48px, 7vw, 80px);
+    letter-spacing: 5px;
+    color: #c9fff5;
+    text-shadow:0 4px 0 #06465c, 0 0 30px rgba(100, 255, 230, 0.4);
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+    padding: 0 16px 40px;
+}
+
+canvas {
+    display: block;
+    width: 720px;
+    max-width: 100%;
+    height: auto;
+    background-color: #000000;
+    border-radius: 12px;
+    outline: 2px solid rgba(135, 255, 238, 0.5);
+    box-shadow:
+        0 0 30px rgba(80, 255, 230, 0.2),
+        0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.instructions {
+    display: block;
+    width: 720px;
+    max-width: 100%;
+    height: auto;
 }
