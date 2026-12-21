@@ -10,8 +10,13 @@ class JellyFish extends MovableObject {
         left: 0,
         right: 0
     };
-
     currentImage = 0;
+    verticalSpeed = 4;
+    directionChangeTimer = 0;
+    directionChangeInterval;
+    animationInterval = 0.23;
+
+
     IMAGES_IDLE = [
         "assets/imgs/2.Enemy/2 Jelly fish/Regular damage/Yellow 1.png",
         "assets/imgs/2.Enemy/2 Jelly fish/Regular damage/Yellow 2.png",
@@ -72,47 +77,56 @@ class JellyFish extends MovableObject {
     constructor() {
         super().loadImage("assets/imgs/2.Enemy/2 Jelly fish/Regular damage/Yellow 1.png");
         this.x = 200 + Math.random() * 600;
-        this.speed = 0.3 + Math.random() * 0.5;
         this.loadImages(this.IMAGES_IDLE);
-        this.animate();
-        this.invertMovement = false;
+        this.speed = 25 + this.randomizedDirectionChangeInterval();
+        this.directionChangeInterval = (Math.random() + 1) * 3;
+    }
+
+    updateDirectionChange(deltaTime) {
+        this.directionChangeTimer += deltaTime;
+        if (this.directionChangeTimer >= this.directionChangeInterval) {
+            this.invertMovement = !this.invertMovement;
+            this.directionChangeTimer -= this.directionChangeInterval;
+            this.directionChangeInterval = this.randomizedDirectionChangeInterval();
+        }
+    }
+
+    randomizedDirectionChangeInterval() {
+        return (Math.random() + 1) * 3;
     }
 
     updateMovement(deltaTime) {
         this.moveLeft(deltaTime);
+        this.jellyFishRandomMovement(deltaTime);
     }
 
-    animate() {
-        setInterval(() => {
-            this.moveLeft();
-        }, 1000 / 60);
-
-        setInterval(() => {
-            this.playAnimation(this.IMAGES_IDLE);
-        }, 230);
-
-        setInterval(() => {
-            this.jellyFishRandomMovement();
-        }, 1000 / 60);
-
+    updateAnimation(deltaTime) {
+        this.playAnimation(this.IMAGES_IDLE, deltaTime, true);
     }
 
-    jellyFishRandomMovement() {
-        if (Math.floor(Math.random() * 300) + 1 === 25) {
-            this.invertMovement = !this.invertMovement;
-        }
-        if (this.y <= 50) {
+    jellyFishRandomMovement(deltaTime) {
+        this.updateDirectionChange(deltaTime);
+
+        if (this.y <= 50 && !this.invertMovement) {
             this.invertMovement = true;
+            this.resetDirectionChangeTimer();
         }
-        if (this.y >= 320) {
+
+        if (this.y >= 320 && this.invertMovement) {
             this.invertMovement = false;
+            this.resetDirectionChangeTimer();
         }
 
         if (this.invertMovement === true) {
-            this.y += 0.5;
+            this.y += deltaTime * this.verticalSpeed;
 
-        } else if (this.invertMovement === false) {
-            this.y -= 0.5;
+        } else {
+            this.y -= deltaTime * this.verticalSpeed;
         }
+    }
+
+    resetDirectionChangeTimer() {
+        this.directionChangeTimer = 0;
+        this.directionChangeInterval = this.randomizedDirectionChangeInterval();
     }
 }
