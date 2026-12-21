@@ -7,6 +7,7 @@ class World {
     camera_x = 0;
     enemies;
     collectibles;
+    lights;
 
     statusBars = [
         new StatusBar("health"),
@@ -29,10 +30,11 @@ class World {
     initializeLevelObjects() {
         this.enemies = [...this.level.enemies];
         this.collectibles = [...this.level.collectibles];
+        this.lights = [...this.level.lights];
     }
 
     getUpdatableObjects() {
-        return [this.character, ...this.enemies, ...this.throwableObjects];
+        return [this.character, ...this.enemies, ...this.throwableObjects, ...this.lights];
     }
 
     setWorld() {
