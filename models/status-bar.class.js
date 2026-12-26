@@ -34,7 +34,7 @@ class StatusBar extends DrawableObject {
     statusBarTypes = {
         health: {
             images: this.IMAGES_HEALTH,
-            startingValue: 100,
+            startingValue: ENTITY_CONFIG.character.maxHealth,
             positionY: 0,
         },
         coin: {

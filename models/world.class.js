@@ -71,7 +71,7 @@ class World {
         this.enemies.forEach((enemy) => {
             if (this.character.isColliding(enemy)) {
                 this.character.receiveDMG();
-                this.statusBars[0].setPercentage(this.character.energy);
+                this.statusBars[0].setPercentage(this.character.currentHealth);
             };
         });
     }
