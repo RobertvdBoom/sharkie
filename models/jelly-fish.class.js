@@ -1,4 +1,4 @@
-class JellyFish extends MovableObject {
+class JellyFish extends Enemy {
     height = 80;
     width = 65;
     x = 500;
@@ -75,7 +75,8 @@ class JellyFish extends MovableObject {
     ];
 
     constructor() {
-        super().loadImage("assets/imgs/2.Enemy/2 Jelly fish/Regular damage/Yellow 1.png");
+        super(ENTITY_CONFIG.jellyFish.maxHealth);
+        this.loadImage("assets/imgs/2.Enemy/2 Jelly fish/Regular damage/Yellow 1.png");
         this.x = 200 + Math.random() * 600;
         this.loadImages(this.IMAGES_IDLE);
         this.speed = 25 + this.randomizedDirectionChangeInterval();

@@ -22,6 +22,12 @@ class MovableObject extends DrawableObject {
     currentAnimation = null;
 
 
+
+    updateAnimation(deltaTime) {
+
+    }
+
+
     receiveDMG() {
         this.energy -= 5;
         if (this.energy < 0) {
