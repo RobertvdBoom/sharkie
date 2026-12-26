@@ -4,9 +4,6 @@ class MovableObject extends DrawableObject {
     otherDirection = false;
     speedY = 0;
     acceleration = 1.3;
-    energy = 100;
-
-    lastHit = 0;
 
     offset = {
         top: 0,
@@ -25,28 +22,6 @@ class MovableObject extends DrawableObject {
 
     updateAnimation(deltaTime) {
 
-    }
-
-
-    receiveDMG() {
-        this.energy -= 5;
-        if (this.energy < 0) {
-            this.energy = 0;
-        } else {
-            this.lastHit = new Date().getTime();
-        }
-    }
-
-
-    isDead() {
-        return this.energy == 0;
-    }
-
-
-    isHurt() {
-        let timepassed = new Date().getTime() - this.lastHit;
-        timepassed = timepassed / 1000;
-        return timepassed < 0.8;
     }
 
 
