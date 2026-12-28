@@ -48,21 +48,21 @@ class MovableObject extends DrawableObject {
 
 
 
-    moveRight(deltaTime) {
-        this.x += deltaTime * this.speed;
+    moveRight(deltaTime, speed = this.speed) {
+        this.x += deltaTime * speed;
     }
 
 
-    moveLeft(deltaTime) {
-        this.x -= deltaTime * this.speed;
+    moveLeft(deltaTime, speed = this.speed) {
+        this.x -= deltaTime * speed;
     }
 
-    moveUp(deltaTime) {
-        this.y -= deltaTime * this.speed;
+    moveUp(deltaTime, speed = this.speed) {
+        this.y -= deltaTime * speed;
     }
 
-    moveDown(deltaTime) {
-        this.y += deltaTime * this.speed;
+    moveDown(deltaTime, speed = this.speed) {
+        this.y += deltaTime * speed;
     }
 
     playAnimation(imageList, deltaTime, loop = true) {

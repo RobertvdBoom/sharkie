@@ -118,11 +118,10 @@ class JellyFish extends Enemy {
             this.resetDirectionChangeTimer();
         }
 
-        if (this.invertMovement === true) {
-            this.y += deltaTime * this.verticalSpeed;
-
+        if (this.invertMovement) {
+            this.moveDown(deltaTime, this.verticalSpeed);
         } else {
-            this.y -= deltaTime * this.verticalSpeed;
+            this.moveUp(deltaTime, this.verticalSpeed);
         }
     }
 
