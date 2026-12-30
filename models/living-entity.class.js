@@ -2,6 +2,7 @@ class LivingEntity extends MovableObject {
     maxHealth;
     currentHealth;
     lastHit = 0;
+    deathFloatSpeed = 10;
 
     constructor(maxHealth) {
         super();
@@ -25,5 +26,9 @@ class LivingEntity extends MovableObject {
         let timepassed = new Date().getTime() - this.lastHit;
         timepassed = timepassed / 1000;
         return timepassed < 0.8;
+    }
+
+    floatUpAfterDeath(deltaTime) {
+        this.moveUp(deltaTime, this.deathFloatSpeed);
     }
 }

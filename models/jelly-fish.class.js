@@ -97,6 +97,10 @@ class JellyFish extends Enemy {
     }
 
     updateMovement(deltaTime) {
+        if (this.isDead()) {
+            this.floatUpAfterDeath(deltaTime);
+            return;
+        }
         this.moveLeft(deltaTime);
         this.jellyFishRandomMovement(deltaTime);
     }
