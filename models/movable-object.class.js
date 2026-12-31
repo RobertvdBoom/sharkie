@@ -71,6 +71,8 @@ class MovableObject extends DrawableObject {
             return;
         }
 
+        if (this.animationFinished) return;
+
         this.animationTimer += deltaTime;
 
         const framesPassed = Math.floor(this.animationTimer / this.animationInterval);
@@ -95,21 +97,20 @@ class MovableObject extends DrawableObject {
 
 
     updateCurrentImage(framesPassed, loop) {
+        const nextImageIndex = this.currentImage + framesPassed;
         if (loop) {
-            this.currentImage = (this.currentImage + framesPassed) % this.currentAnimation.length;
-        } else {
-            this.currentImage = Math.min((this.currentImage + framesPassed), this.currentAnimation.length - 1);
+            this.currentImage = nextImageIndex % this.currentAnimation.length;
+        } else { 
+            this.animationFinished = nextImageIndex > (this.currentAnimation.length - 1);
+            this.currentImage = Math.min(nextImageIndex, this.currentAnimation.length - 1);
         }
-    }
-
-    isAnimationFinished() {
-        return Boolean(this.currentAnimation) && this.currentImage === this.currentAnimation.length -1;
     }
 
 
     resetAnimation() {
         this.animationTimer = 0;
         this.currentImage = 0;
+        this.animationFinished = false;
     }
 
 

@@ -79,6 +79,7 @@ class JellyFish extends Enemy {
         this.loadImage("assets/imgs/2.Enemy/2 Jelly fish/Regular damage/Yellow 1.png");
         this.x = 200 + Math.random() * 600;
         this.loadImages(this.IMAGES_IDLE);
+        this.loadImages(this.IMAGES_DEAD_YELLOW);
         this.speed = 25 + this.randomizedDirectionChangeInterval();
         this.directionChangeInterval = (Math.random() + 1) * 3;
     }
@@ -106,6 +107,10 @@ class JellyFish extends Enemy {
     }
 
     updateAnimation(deltaTime) {
+        if (this.isDead()) {
+            this.playAnimation(this.IMAGES_IDLE, deltaTime, false);
+            return;
+        }
         this.playAnimation(this.IMAGES_IDLE, deltaTime, true);
     }
 
